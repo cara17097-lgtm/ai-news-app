@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+개인용 AI 뉴스 수집기. TechCrunch AI / The Verge AI RSS를 수집하고 Claude API로 한국어 번역·요약·카테고리 분류 후 카드로 보여주며, 노션에 저장할 수 있다. 요구사항과 구현 단계(1~7)는 `PRD.md`가 기준이다. 현재는 단계 1(Next.js + Clerk)까지만 구현되어 있고, Drizzle/Neon, Anthropic, Notion, RSS 파싱은 아직 설치되지 않았다.
+
+## Commands
+
+```bash
+npm run dev      # 개발 서버
+npm run build    # 프로덕션 빌드
+npm run lint     # eslint
+npx tsc --noEmit # 타입 체크
+```
+
+테스트 러너는 아직 없다.
+
+## Next.js 16 주의
+
+이 프로젝트는 Next 16.5 / React 19 / Tailwind 4다. 학습 데이터와 다른 부분이 있으므로(`AGENTS.md`) 코드를 쓰기 전에 `node_modules/next/dist/docs/`의 해당 문서를 읽는다. 특히:
+
+- `middleware.ts`가 `proxy.ts`로 바뀌었다. 보호 로직은 `src/proxy.ts`(nodejs 런타임)에 있다.
+- 라우트 props 타입은 전역 헬퍼(`LayoutProps<"/">` 등)를 쓴다.
+
+## 아키텍처
+
+- **인증:** `src/proxy.ts`가 `clerkMiddleware`로 `/sign-in`을 제외한 모든 페이지와 `/api`·`/trpc`를 `auth.protect()`로 막는다. `ClerkProvider`는 `src/app/layout.tsx`에서 앱 전체를 감싼다. 로그인 화면은 `src/app/sign-in/[[...sign-in]]/page.tsx`.
+- **데이터 격리(PRD 규칙):** 단일 사용자 앱이지만 모든 DB 쿼리는 Clerk `userId`로 제한하고, `articles.url`은 `(userId, url)` unique로 중복을 막는다.
+- **카테고리 정책(PRD 6.5):** 기사는 `categoryId`(FK, 삭제 시 set null)로 참조한다. 이름 수정은 기존 기사에 반영되고, 삭제된 카테고리의 기사는 "미분류"로 보이며, 기존 기사는 재분류하지 않는다.
+- **가져오기(PRD 6.2/8):** 버튼 클릭 시에만 실행. Claude 호출은 동시 3~5건, 1회 최대 건수 상한, 일부 기사나 한쪽 RSS가 실패해도 계속 진행한다.
+
+## 환경변수
+
+`.env.example` 참고, 값은 `.env.local`에 둔다. 현재는 Clerk 키(`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`)뿐이며, 이후 Neon/Anthropic/Notion 키가 추가된다. 비밀 키는 서버 코드에서만 사용한다.
