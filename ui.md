@@ -75,7 +75,11 @@
 ### 3.2 카테고리 바 (카드 목록 바로 위)
 
 - 순서: `전체` → 사용자 카테고리들 → `미분류` → **`+ 카테고리 추가` 버튼(항상 맨 끝)**
-- 한 줄에 다 안 들어가면 줄바꿈한다: `flex flex-wrap items-center gap-2`
+- **모바일(`sm` 미만):** 한 줄 가로 스크롤. 컨테이너가 화면 가장자리까지 닿도록 `-mx-4 px-4 overflow-x-auto`, 스크롤바는 숨기고 칩은 `shrink-0 whitespace-nowrap`. 선택된 칩이 화면 밖이면 보이는 위치로 스크롤한다. `+ 카테고리 추가`는 스크롤 맨 끝에 있다.
+- **`sm` 이상:** 줄바꿈 (`sm:flex-wrap sm:overflow-visible`).
+- **칩을 누르면** 이동이 끝나기 전에도 바로 선택된 모양이 되고(`useLinkStatus`), 카드 목록은 `opacity-50`으로 흐려진다.
+- 기사가 0건이면 `전체` 칩을 숨기고, `미분류`는 0건이면 선택된 때만 보인다.
+- 터치 대상: 모바일에서 칩 높이는 최소 44px(`min-h-11`), `sm` 이상은 기본 높이.
 - 칩 기본: `rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800`
 - 칩 선택됨: `border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-600 dark:border-indigo-500 dark:bg-indigo-500` + `aria-pressed="true"`
 - 칩 오른쪽에 기사 수를 표시할 수 있다: `ml-1.5 text-xs opacity-70`
@@ -100,13 +104,13 @@
 ```
 
 - 컨테이너: `flex h-full flex-col rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700`
-- 상단 줄: 카테고리 뱃지(좌), 출처·발행일(우, `text-xs text-zinc-500`). 발행일은 상대 시간(예: "2일 전")이며 `title`/`<time dateTime>`에 정확한 날짜를 둔다.
+- 상단 줄: 카테고리 뱃지(좌), 출처·발행일(우, `text-xs text-zinc-500`). 좁은 화면에서는 `flex-wrap`으로 출처·발행일이 아래 줄로 내려간다. 발행일은 상대 시간(예: "2일 전")이며 `title`/`<time dateTime>`에 정확한 날짜를 둔다.
 - 카테고리 뱃지: `rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300`. 미분류는 `bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400`.
-- 제목: `mt-3 line-clamp-2 text-base font-semibold leading-snug text-zinc-900 dark:text-zinc-100`
-- 요약: `mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400`
+- 제목: `mt-3 line-clamp-2 wrap-break-word text-base font-semibold leading-snug text-zinc-900 dark:text-zinc-100`
+- 요약: `mt-2 line-clamp-3 wrap-break-word text-sm leading-relaxed text-zinc-600 dark:text-zinc-400`
 - 하단 줄: 카드 맨 아래에 붙도록 `mt-auto pt-4`, 위에 `border-t` 구분선. 내용은 `flex items-center justify-between`.
-  - 원문 보기: 텍스트 링크. `text-sm font-medium text-zinc-600 hover:text-indigo-600`, `target="_blank" rel="noopener noreferrer"`
-  - Notion 저장: 보조 버튼(아래 4절). 저장 완료 후에는 "저장됨"으로 바뀌고 비활성화된다.
+  - 원문 보기: 텍스트 링크(모바일 `min-h-10`). `text-sm font-medium text-zinc-600 hover:text-indigo-600`, `target="_blank" rel="noopener noreferrer"`
+  - Notion 저장: 보조 버튼(아래 4절, 모바일 `h-10`). 저장 완료 후에는 "저장됨"으로 바뀌고 비활성화된다.
 
 ### 3.4 카드 그리드
 
@@ -119,10 +123,11 @@
 
 | 종류 | 용도 | 클래스 |
 |---|---|---|
-| 주요 | 뉴스 가져오기 | `inline-flex h-9 items-center gap-1.5 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50 dark:bg-indigo-500 dark:hover:bg-indigo-400` |
-| 보조 | Notion 저장, 입력창 취소 | `inline-flex h-8 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800` |
+| 주요 | 뉴스 가져오기 | `inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg bg-indigo-600 px-3 sm:px-4 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50 dark:bg-indigo-500 dark:hover:bg-indigo-400` |
+| 보조 | Notion 저장, 입력창 취소 | `inline-flex h-10 sm:h-8 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800` |
 | 위험 | 카테고리 삭제 확인 | `bg-red-600 text-white hover:bg-red-700` (주요 버튼과 같은 모양) |
 
+- 모바일 터치 대상은 최소 40~44px로 한다 (`h-10`, `min-h-11`). `sm` 이상에서만 작게 줄인다.
 - 모든 버튼에 포커스 링: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600`
 - 진행 중인 버튼(가져오기, 저장)은 `disabled`와 함께 라벨을 "가져오는 중…", "저장 중…"으로 바꾸고 작은 스피너(`animate-spin`)를 붙인다.
 
@@ -138,10 +143,12 @@
 ## 5. 상태별 화면
 
 - **비로그인:** 대시보드는 렌더하지 않고 Clerk 로그인 모달만 연다(`sign-in-modal.tsx`). 별도 화면 없음.
-- **빈 상태(기사 없음):** 카드 영역 중앙에 "아직 가져온 뉴스가 없어요" + 주요 버튼 "뉴스 가져오기". `rounded-xl border border-dashed border-zinc-300 py-16 text-center text-sm text-zinc-500`.
-- **필터 결과 없음:** "이 카테고리에는 뉴스가 없어요"만 보여준다. 가져오기 버튼은 두지 않는다.
-- **로딩(가져오는 중):** 헤더 버튼을 비활성화하고 스피너를 보여준다. 카드 목록은 유지하고, 새 항목이 도착하면 맨 앞에 추가한다. 목록 최초 로딩은 카드 모양의 스켈레톤(`animate-pulse bg-zinc-200 dark:bg-zinc-800`) 6개를 쓴다.
-- **오류:** 알림 영역에 한국어 문장으로 원인과 재시도 방법을 알린다. 기술적 오류 메시지는 노출하지 않는다.
+- **빈 상태(기사 없음):** 카드 영역 중앙에 아이콘, 제목 "아직 가져온 뉴스가 없어요", 한 줄 설명, 주요 버튼 "뉴스 가져오기". 박스는 `rounded-xl border border-dashed border-zinc-300 px-6 py-16 text-center`. 이때 카테고리 바에는 `전체`/`미분류` 칩을 두지 않는다.
+- **필터 결과 없음:** "이 카테고리에는 뉴스가 없어요"와 `전체 보기` 링크(보조 버튼 스타일)를 보여준다. 가져오기 버튼은 두지 않는다.
+- **잘못된/삭제된 카테고리 주소:** `/dashboard`(전체)로 되돌린다.
+- **로딩(페이지):** 실제 화면과 같은 구조의 스켈레톤을 쓴다 — 헤더(앱 이름은 실제 글자), 칩 6개, 카드 6개(뱃지·제목 2줄·요약 3줄·하단 줄 모양). 레이아웃이 튀지 않아야 한다. 컨테이너에 `role="status" aria-busy="true"`와 `sr-only` "뉴스를 불러오는 중…"을 둔다.
+- **로딩(가져오는 중):** 헤더 버튼을 비활성화하고 스피너를 보여준다. 카드 목록은 유지하고, 새 항목이 도착하면 맨 앞에 추가한다. 스켈레톤 색은 `animate-pulse bg-zinc-200 dark:bg-zinc-800`.
+- **오류:** 기술적 메시지는 노출하지 않는다. 가져오기 실패는 알림 영역에 한국어로 안내한다. 대시보드 조회 자체가 실패하면 `error.tsx`가 "뉴스를 불러오지 못했어요"와 `다시 시도` 버튼(`retry`)을 보여준다.
 
 ## 6. 접근성
 
@@ -155,7 +162,7 @@
 
 | 구간 | 열 수 | 비고 |
 |---|---|---|
-| 기본(<640px) | 1 | 헤더에서 "뉴스 가져오기"는 아이콘+짧은 라벨 유지, 카테고리 바는 줄바꿈 |
+| 기본(<640px) | 1 | 헤더 버튼은 짧은 라벨("가져오기"), 카테고리 바는 가로 스크롤, 터치 대상 40~44px |
 | `sm`(≥640px) | 2 | |
 | `lg`(≥1024px) | 3 | 컨테이너 최대 폭 `max-w-6xl` |
 

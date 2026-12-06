@@ -37,13 +37,13 @@ export function NewsCard({
 
   return (
     <article className="flex h-full flex-col rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span
-          className={`truncate rounded-full px-2.5 py-0.5 text-xs font-medium ${badge}`}
+          className={`max-w-full truncate rounded-full px-2.5 py-0.5 text-xs font-medium ${badge}`}
         >
           {article.categoryName ?? "미분류"}
         </span>
-        <p className="shrink-0 text-xs text-zinc-500">
+        <p className="text-xs text-zinc-500">
           {article.sourceName}
           {article.publishedAt && (
             <>
@@ -61,19 +61,19 @@ export function NewsCard({
         </p>
       </div>
 
-      <h2 className="mt-3 line-clamp-2 text-base font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
+      <h2 className="mt-3 line-clamp-2 wrap-break-word text-base font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
         {article.titleKo}
       </h2>
-      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+      <p className="mt-2 line-clamp-3 wrap-break-word text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
         {article.summaryKo}
       </p>
 
-      <div className="mt-auto flex items-center justify-between border-t border-zinc-200 pt-4 dark:border-zinc-800">
+      <div className="mt-auto flex items-center justify-between border-t border-zinc-200 pt-3 sm:pt-4 dark:border-zinc-800">
         <a
           href={article.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm font-medium text-zinc-600 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400"
+          className="inline-flex min-h-10 items-center text-sm font-medium text-zinc-600 hover:text-indigo-600 sm:min-h-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400"
         >
           원문 보기 ↗<span className="sr-only"> (새 탭에서 열림)</span>
         </a>
@@ -82,7 +82,7 @@ export function NewsCard({
           type="button"
           disabled
           title={article.notionPageId ? "저장됨" : "준비 중"}
-          className="inline-flex h-8 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          className="inline-flex h-10 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-50 sm:h-8 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
         >
           {article.notionPageId ? "저장됨" : "Notion 저장"}
         </button>

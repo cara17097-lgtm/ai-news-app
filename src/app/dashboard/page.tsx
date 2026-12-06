@@ -1,11 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import { and, count, desc, eq, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { articles, categories } from "@/db/schema";
 import { AppHeader } from "@/components/app-header";
 import { CategoryBar, type CategoryChip } from "@/components/category-bar";
+import { DashboardSkeleton } from "@/components/dashboard-skeleton";
+import { EmptyCategory, EmptyState } from "@/components/empty-state";
 import { NewsCard } from "@/components/news-card";
 import { SignInModal } from "@/components/sign-in-modal";
 
@@ -18,6 +21,20 @@ function currentTime() {
   return Date.now();
 }
 
+/** ?category= 값: 없으면 전체, "none"이면 미분류, 숫자면 카테고리 id. 그 외는 잘못된 값. */
+type Filter =
+  | { kind: "all" }
+  | { kind: "none" }
+  | { kind: "id"; id: number }
+  | { kind: "invalid" };
+
+function parseFilter(param: string | null): Filter {
+  if (param === null) return { kind: "all" };
+  if (param === "none") return { kind: "none" };
+  if (/^\d{1,9}$/.test(param)) return { kind: "id", id: Number(param) };
+  return { kind: "invalid" };
+}
+
 async function Dashboard({
   searchParams,
 }: {
@@ -28,8 +45,18 @@ async function Dashboard({
 
   const { category } = await searchParams;
   const param = typeof category === "string" ? category : null;
+  const filter = parseFilter(param);
+  if (filter.kind === "invalid") redirect("/dashboard");
 
-  const [categoryRows, countRows] = await Promise.all([
+  const categoryFilter =
+    filter.kind === "none"
+      ? isNull(articles.categoryId)
+      : filter.kind === "id"
+        ? eq(articles.categoryId, filter.id)
+        : undefined;
+
+  // 서로 의존하지 않으므로 동시에 조회한다.
+  const [categoryRows, countRows, rows] = await Promise.all([
     db
       .select()
       .from(categories)
@@ -40,89 +67,75 @@ async function Dashboard({
       .from(articles)
       .where(eq(articles.userId, userId))
       .groupBy(articles.categoryId),
+    db
+      .select({
+        id: articles.id,
+        titleKo: articles.titleKo,
+        summaryKo: articles.summaryKo,
+        sourceName: articles.sourceName,
+        url: articles.url,
+        publishedAt: articles.publishedAt,
+        notionPageId: articles.notionPageId,
+        categoryName: categories.name,
+      })
+      .from(articles)
+      .leftJoin(categories, eq(articles.categoryId, categories.id))
+      .where(and(eq(articles.userId, userId), categoryFilter))
+      .orderBy(
+        sql`${articles.publishedAt} desc nulls last`,
+        desc(articles.fetchedAt),
+      )
+      .limit(ARTICLE_LIMIT),
   ]);
+
+  // 존재하지 않는(삭제된) 카테고리 id는 전체로 돌려보낸다.
+  if (filter.kind === "id" && !categoryRows.some((c) => c.id === filter.id)) {
+    redirect("/dashboard");
+  }
 
   const countById = new Map(countRows.map((r) => [r.categoryId, r.n]));
   const total = countRows.reduce((sum, r) => sum + r.n, 0);
+  const uncategorized = countById.get(null) ?? 0;
+  const selected = param;
 
+  // 0건인 '전체'·'미분류' 칩은 숨겨 빈 화면에서 칩이 어수선해지지 않게 한다.
+  // (선택된 칩은 항상 보인다.)
   const chips: CategoryChip[] = [
-    { value: null, label: "전체", count: total },
+    ...(total > 0 ? [{ value: null, label: "전체", count: total }] : []),
     ...categoryRows.map((c) => ({
       value: String(c.id),
       label: c.name,
       count: countById.get(c.id) ?? 0,
     })),
-    { value: "none", label: "미분류", count: countById.get(null) ?? 0 },
+    ...(uncategorized > 0 || filter.kind === "none"
+      ? [{ value: "none", label: "미분류", count: uncategorized }]
+      : []),
   ];
-
-  // 알 수 없는 값은 "전체"로 취급한다.
-  const selected = chips.some((c) => c.value === param) ? param : null;
-
-  const categoryFilter =
-    selected === null
-      ? undefined
-      : selected === "none"
-        ? isNull(articles.categoryId)
-        : eq(articles.categoryId, Number(selected));
-
-  const rows = await db
-    .select({
-      id: articles.id,
-      titleKo: articles.titleKo,
-      summaryKo: articles.summaryKo,
-      sourceName: articles.sourceName,
-      url: articles.url,
-      publishedAt: articles.publishedAt,
-      notionPageId: articles.notionPageId,
-      categoryName: categories.name,
-    })
-    .from(articles)
-    .leftJoin(categories, eq(articles.categoryId, categories.id))
-    .where(and(eq(articles.userId, userId), categoryFilter))
-    .orderBy(sql`${articles.publishedAt} desc nulls last`, desc(articles.fetchedAt))
-    .limit(ARTICLE_LIMIT);
 
   const now = currentTime();
 
   return (
     <>
       <AppHeader />
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6">
+      {/* 칩을 눌러 이동 중이면(data-link-pending) 목록을 흐리게 한다. */}
+      <main className="group/main mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6">
         <CategoryBar chips={chips} selected={selected} />
 
-        {rows.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-zinc-300 py-16 text-center text-sm text-zinc-500 dark:border-zinc-700">
-            {total === 0
-              ? "아직 가져온 뉴스가 없어요"
-              : "이 카테고리에는 뉴스가 없어요"}
-          </div>
-        ) : (
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {rows.map((row) => (
-              <li key={row.id}>
-                <NewsCard article={row} now={now} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </main>
-    </>
-  );
-}
-
-function DashboardSkeleton() {
-  return (
-    <>
-      <div className="h-14 border-b border-zinc-200 dark:border-zinc-800" />
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6">
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }, (_, i) => (
-            <li
-              key={i}
-              className="h-44 animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-800"
-            />
-          ))}
-        </ul>
+        <div className="transition-opacity group-has-[[data-link-pending]]/main:opacity-50">
+          {total === 0 ? (
+            <EmptyState />
+          ) : rows.length === 0 ? (
+            <EmptyCategory />
+          ) : (
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {rows.map((row) => (
+                <li key={row.id}>
+                  <NewsCard article={row} now={now} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </main>
     </>
   );
