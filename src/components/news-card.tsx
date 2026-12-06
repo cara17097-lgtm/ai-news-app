@@ -1,7 +1,9 @@
 import type { Article } from "@/db/schema";
+import { NotionSaveButton } from "@/components/notion-save-button";
 
 type NewsCardArticle = Pick<
   Article,
+  | "id"
   | "titleKo"
   | "summaryKo"
   | "originalTitle"
@@ -94,15 +96,10 @@ export function NewsCard({
         >
           원문 보기 ↗<span className="sr-only"> (새 탭에서 열림)</span>
         </a>
-        {/* Notion 저장(단계 6) 구현 전까지 비활성화 */}
-        <button
-          type="button"
-          disabled
-          title={article.notionPageId ? "저장됨" : "준비 중"}
-          className="inline-flex h-10 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-50 sm:h-8 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-        >
-          {article.notionPageId ? "저장됨" : "Notion 저장"}
-        </button>
+        <NotionSaveButton
+          articleId={article.id}
+          saved={article.notionPageId !== null}
+        />
       </div>
     </article>
   );
