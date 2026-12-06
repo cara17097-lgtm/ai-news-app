@@ -13,11 +13,27 @@ function toToast(result: ImportResult): Toast {
     result.added > 0
       ? `새 기사 ${result.added}건을 가져왔어요.`
       : "새로 가져올 기사가 없어요.";
-  if (failed.length === 0) {
-    return { tone: "success", text: main };
+
+  const notes: string[] = [];
+  let warn = false;
+  if (result.ai === null) {
+    notes.push("번역에 실패해 영어 원문으로 보여요. 다음에 다시 시도해요.");
+    warn = true;
+  } else {
+    if (result.ai.translated > 0) notes.push(`${result.ai.translated}건을 번역·분류했어요.`);
+    if (result.ai.failed > 0) {
+      notes.push(`${result.ai.failed}건은 번역하지 못했어요. 다음 가져오기에서 다시 시도해요.`);
+      warn = true;
+    }
+    const waiting = result.ai.pending - result.ai.failed;
+    if (waiting > 0) notes.push(`${waiting}건은 다음 가져오기에서 이어서 번역해요.`);
   }
-  const names = failed.map((f) => `${f.name}(${f.error ?? "실패"})`).join(", ");
-  return { tone: "warning", text: `${main} ${names}는 불러오지 못했어요.` };
+  if (failed.length > 0) {
+    const names = failed.map((f) => `${f.name}(${f.error ?? "실패"})`).join(", ");
+    notes.push(`${names}는 불러오지 못했어요.`);
+    warn = true;
+  }
+  return { tone: warn ? "warning" : "success", text: [main, ...notes].join(" ") };
 }
 
 const toneClass: Record<Toast["tone"], string> = {
