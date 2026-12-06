@@ -54,7 +54,7 @@ export function DashboardSkeleton() {
           ))}
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }, (_, i) => (
+          {Array.from({ length: 9 }, (_, i) => (
             <CardSkeleton key={i} />
           ))}
         </div>

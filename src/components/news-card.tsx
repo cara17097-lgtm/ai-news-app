@@ -2,7 +2,14 @@ import type { Article } from "@/db/schema";
 
 type NewsCardArticle = Pick<
   Article,
-  "titleKo" | "summaryKo" | "sourceName" | "url" | "publishedAt" | "notionPageId"
+  | "titleKo"
+  | "summaryKo"
+  | "originalTitle"
+  | "originalSummary"
+  | "sourceName"
+  | "url"
+  | "publishedAt"
+  | "notionPageId"
 > & { categoryName: string | null };
 
 const rtf = new Intl.RelativeTimeFormat("ko", { numeric: "auto" });
@@ -35,6 +42,11 @@ export function NewsCard({
     ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
     : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400";
 
+  // 번역 전 기사는 영어 원문을 대신 보여준다.
+  const translated = article.titleKo !== null;
+  const title = article.titleKo ?? article.originalTitle;
+  const summary = article.summaryKo ?? article.originalSummary;
+
   return (
     <article className="flex h-full flex-col rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
@@ -62,11 +74,16 @@ export function NewsCard({
       </div>
 
       <h2 className="mt-3 line-clamp-2 wrap-break-word text-base font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
-        {article.titleKo}
+        {title}
       </h2>
-      <p className="mt-2 line-clamp-3 wrap-break-word text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-        {article.summaryKo}
-      </p>
+      {summary && (
+        <p className="mt-2 line-clamp-3 wrap-break-word text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {summary}
+        </p>
+      )}
+      {!translated && (
+        <p className="mt-2 text-xs text-zinc-500">번역 대기 · 영어 원문</p>
+      )}
 
       <div className="mt-auto flex items-center justify-between border-t border-zinc-200 pt-3 sm:pt-4 dark:border-zinc-800">
         <a

@@ -10,11 +10,12 @@ import { CategoryBar, type CategoryChip } from "@/components/category-bar";
 import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import { EmptyCategory, EmptyState } from "@/components/empty-state";
 import { NewsCard } from "@/components/news-card";
+import { dashboardHref, Pagination } from "@/components/pagination";
 import { SignInModal } from "@/components/sign-in-modal";
 
 export const metadata: Metadata = { title: "대시보드 · AI 뉴스 수집기" };
 
-const ARTICLE_LIMIT = 100;
+const PAGE_SIZE = 9;
 
 // 요청 시각(상대 시간 표시용). 렌더 함수 밖에서 읽는다.
 function currentTime() {
@@ -43,10 +44,19 @@ async function Dashboard({
   const { userId } = await auth();
   if (!userId) return <SignInModal />;
 
-  const { category } = await searchParams;
+  const { category, page: pageParam } = await searchParams;
   const param = typeof category === "string" ? category : null;
   const filter = parseFilter(param);
   if (filter.kind === "invalid") redirect("/dashboard");
+
+  // ?page= 는 1 이상의 정수만 허용한다. 그 외는 첫 페이지로 돌려보낸다.
+  let page = 1;
+  if (pageParam !== undefined) {
+    if (typeof pageParam !== "string" || !/^[1-9]\d{0,5}$/.test(pageParam)) {
+      redirect(dashboardHref(param, 1));
+    }
+    page = Number(pageParam);
+  }
 
   const categoryFilter =
     filter.kind === "none"
@@ -72,6 +82,8 @@ async function Dashboard({
         id: articles.id,
         titleKo: articles.titleKo,
         summaryKo: articles.summaryKo,
+        originalTitle: articles.originalTitle,
+        originalSummary: articles.originalSummary,
         sourceName: articles.sourceName,
         url: articles.url,
         publishedAt: articles.publishedAt,
@@ -84,8 +96,10 @@ async function Dashboard({
       .orderBy(
         sql`${articles.publishedAt} desc nulls last`,
         desc(articles.fetchedAt),
+        desc(articles.id), // 페이지 사이에 순서가 흔들리지 않게 하는 마지막 기준
       )
-      .limit(ARTICLE_LIMIT),
+      .limit(PAGE_SIZE)
+      .offset((page - 1) * PAGE_SIZE),
   ]);
 
   // 존재하지 않는(삭제된) 카테고리 id는 전체로 돌려보낸다.
@@ -97,6 +111,17 @@ async function Dashboard({
   const total = countRows.reduce((sum, r) => sum + r.n, 0);
   const uncategorized = countById.get(null) ?? 0;
   const selected = param;
+
+  // 선택한 필터에 해당하는 기사 수 → 전체 페이지 수
+  const filteredTotal =
+    filter.kind === "none"
+      ? uncategorized
+      : filter.kind === "id"
+        ? (countById.get(filter.id) ?? 0)
+        : total;
+  const totalPages = Math.max(1, Math.ceil(filteredTotal / PAGE_SIZE));
+  // 범위를 넘은 페이지(기사가 줄어든 경우 등)는 마지막 페이지로 보낸다.
+  if (page > totalPages) redirect(dashboardHref(param, totalPages));
 
   // 0건인 '전체'·'미분류' 칩은 숨겨 빈 화면에서 칩이 어수선해지지 않게 한다.
   // (선택된 칩은 항상 보인다.)
@@ -124,7 +149,7 @@ async function Dashboard({
         <div className="transition-opacity group-has-[[data-link-pending]]/main:opacity-50">
           {total === 0 ? (
             <EmptyState />
-          ) : rows.length === 0 ? (
+          ) : filteredTotal === 0 ? (
             <EmptyCategory />
           ) : (
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -136,6 +161,8 @@ async function Dashboard({
             </ul>
           )}
         </div>
+
+        <Pagination page={page} totalPages={totalPages} category={selected} />
       </main>
     </>
   );

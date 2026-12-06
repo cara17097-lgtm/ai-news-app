@@ -34,8 +34,8 @@ export const articles = pgTable(
     url: text().notNull(),
     originalTitle: text("original_title").notNull(),
     originalSummary: text("original_summary"),
-    titleKo: text("title_ko").notNull(),
-    summaryKo: text("summary_ko").notNull(),
+    titleKo: text("title_ko"),
+    summaryKo: text("summary_ko"),
     categoryId: integer("category_id").references(() => categories.id, {
       onDelete: "set null",
     }),
