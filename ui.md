@@ -99,7 +99,7 @@
 │ 한국어 제목 (최대 2줄)              │
 │ 한국어 요약 (최대 3줄)              │
 │ ─────────────────────────────── │
-│ 원문 보기 ↗              [Notion 저장] │
+│ 원문 보기 ↗              [뉴스 저장] │
 └───────────────────────────────────┘
 ```
 
@@ -110,7 +110,7 @@
 - 요약: `mt-2 line-clamp-3 wrap-break-word text-sm leading-relaxed text-zinc-600 dark:text-zinc-400`
 - 하단 줄: 카드 맨 아래에 붙도록 `mt-auto pt-4`, 위에 `border-t` 구분선. 내용은 `flex items-center justify-between`.
   - 원문 보기: 텍스트 링크(모바일 `min-h-10`). `text-sm font-medium text-zinc-600 hover:text-indigo-600`, `target="_blank" rel="noopener noreferrer"`
-  - Notion 저장: 보조 버튼(아래 4절, 모바일 `h-10`). 저장 완료 후에는 "저장됨"으로 바뀌고 비활성화된다.
+  - 뉴스 저장: 보조 버튼(아래 4절, 모바일 `h-10`). 저장 완료 후에는 "저장됨"으로 바뀌고 비활성화된다.
 
 ### 3.4 카드 그리드
 
@@ -134,7 +134,7 @@
 | 종류 | 용도 | 클래스 |
 |---|---|---|
 | 주요 | 뉴스 가져오기 | `inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg bg-indigo-600 px-3 sm:px-4 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50 dark:bg-indigo-500 dark:hover:bg-indigo-400` |
-| 보조 | Notion 저장, 입력창 취소 | `inline-flex h-10 sm:h-8 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800` |
+| 보조 | 뉴스 저장, 입력창 취소 | `inline-flex h-10 sm:h-8 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800` |
 | 위험 | 카테고리 삭제 확인 | `bg-red-600 text-white hover:bg-red-700` (주요 버튼과 같은 모양) |
 
 - 모바일 터치 대상은 최소 40~44px로 한다 (`h-10`, `min-h-11`). `sm` 이상에서만 작게 줄인다.

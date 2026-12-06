@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-개인용 AI 뉴스 수집기. TechCrunch AI / The Verge AI RSS를 수집하고 Claude API로 한국어 번역·요약·카테고리 분류 후 카드로 보여주며, 노션에 저장할 수 있다. 요구사항과 구현 단계(1~7)는 `PRD.md`가 기준이다. 현재 구현된 것은 Next.js + Clerk, Drizzle/Neon 스키마, 대시보드 카드 목록, RSS 수집, Claude 번역·요약·분류(기본 카테고리 자동 생성)다. 카테고리 CRUD, Notion 저장은 아직 없다.
+개인용 AI 뉴스 수집기. TechCrunch AI / The Verge AI RSS를 수집하고 Claude API로 한국어 번역·요약·카테고리 분류 후 카드로 보여주며, 노션에 저장할 수 있다. 요구사항과 구현 단계(1~7)는 `PRD.md`가 기준이다. 현재 구현된 것은 Next.js + Clerk, Drizzle/Neon 스키마, 대시보드 카드 목록, RSS 수집, Claude 번역·요약·분류(기본 카테고리 자동 생성)다. Notion 저장(`src/lib/notion.ts`, 서버 액션 `saveToNotion`)이 있고 카테고리 CRUD는 아직 없다.
 
 ## Commands
 
@@ -39,4 +39,4 @@ npx tsc --noEmit # 타입 체크
 
 ## 환경변수
 
-`.env.example` 참고, 값은 `.env.local`에 둔다. Clerk 키(`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`), `DATABASE_URL`, `ANTHROPIC_API_KEY`가 있고, 이후 Notion 키가 추가된다. 비밀 키는 서버 코드에서만 사용한다.
+`.env.example` 참고, 값은 `.env.local`에 둔다. Clerk 키(`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`), `DATABASE_URL`, `ANTHROPIC_API_KEY`가 있고, `NOTION_API_TOKEN`, `NOTION_DATABASE_ID`(Notion 저장). 비밀 키는 서버 코드에서만 사용한다.
