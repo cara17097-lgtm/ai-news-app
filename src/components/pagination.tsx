@@ -1,8 +1,13 @@
 import { PageLink } from "@/components/page-link";
 
-export function dashboardHref(category: string | null, page: number): string {
+export function dashboardHref(
+  category: string | null,
+  page: number,
+  query = "",
+): string {
   const params = new URLSearchParams();
   if (category) params.set("category", category);
+  if (query) params.set("q", query);
   if (page > 1) params.set("page", String(page));
   const qs = params.toString();
   return qs ? `/dashboard?${qs}` : "/dashboard";
@@ -36,17 +41,19 @@ function NavButton({
   target,
   enabled,
   category,
+  query,
   label,
   children,
 }: {
   target: number;
   enabled: boolean;
   category: string | null;
+  query: string;
   label: string;
   children: string;
 }) {
   return enabled ? (
-    <PageLink href={dashboardHref(category, target)} label={label}>
+    <PageLink href={dashboardHref(category, target, query)} label={label}>
       {children}
     </PageLink>
   ) : (
@@ -60,10 +67,12 @@ export function Pagination({
   page,
   totalPages,
   category,
+  query,
 }: {
   page: number;
   totalPages: number;
   category: string | null;
+  query: string;
 }) {
   if (totalPages <= 1) return null;
 
@@ -72,10 +81,10 @@ export function Pagination({
       aria-label="페이지"
       className="flex flex-wrap items-center justify-center gap-1.5 pt-2 sm:gap-2"
     >
-      <NavButton target={1} enabled={page > 1} category={category} label="첫 페이지">
+      <NavButton target={1} enabled={page > 1} category={category} query={query} label="첫 페이지">
         처음
       </NavButton>
-      <NavButton target={page - 1} enabled={page > 1} category={category} label="이전 페이지">
+      <NavButton target={page - 1} enabled={page > 1} category={category} query={query} label="이전 페이지">
         이전
       </NavButton>
 
@@ -92,7 +101,7 @@ export function Pagination({
           ) : (
             <PageLink
               key={n}
-              href={dashboardHref(category, n)}
+              href={dashboardHref(category, n, query)}
               current={n === page}
               label={`${n}페이지`}
             >
@@ -105,7 +114,7 @@ export function Pagination({
       <NavButton
         target={page + 1}
         enabled={page < totalPages}
-        category={category}
+        category={category} query={query}
         label="다음 페이지"
       >
         다음
@@ -113,7 +122,7 @@ export function Pagination({
       <NavButton
         target={totalPages}
         enabled={page < totalPages}
-        category={category}
+        category={category} query={query}
         label="마지막 페이지"
       >
         끝

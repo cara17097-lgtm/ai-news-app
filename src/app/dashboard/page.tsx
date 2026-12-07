@@ -2,15 +2,16 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
-import { and, count, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, count, desc, eq, ilike, isNull, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { articles, categories } from "@/db/schema";
 import { AppHeader } from "@/components/app-header";
 import { CategoryBar, type CategoryChip } from "@/components/category-bar";
 import { DashboardSkeleton } from "@/components/dashboard-skeleton";
-import { EmptyCategory, EmptyState } from "@/components/empty-state";
+import { EmptyCategory, EmptySearch, EmptyState } from "@/components/empty-state";
 import { NewsCard } from "@/components/news-card";
 import { dashboardHref, Pagination } from "@/components/pagination";
+import { SearchForm } from "@/components/search-form";
 import { SignInModal } from "@/components/sign-in-modal";
 
 export const metadata: Metadata = { title: "대시보드 · AI 뉴스 수집기" };
@@ -44,7 +45,8 @@ async function Dashboard({
   const { userId } = await auth();
   if (!userId) return <SignInModal />;
 
-  const { category, page: pageParam } = await searchParams;
+  const { category, page: pageParam, q } = await searchParams;
+  const query = (typeof q === "string" ? q.trim() : "").slice(0, 100);
   const param = typeof category === "string" ? category : null;
   const filter = parseFilter(param);
   if (filter.kind === "invalid") redirect("/dashboard");
@@ -53,7 +55,7 @@ async function Dashboard({
   let page = 1;
   if (pageParam !== undefined) {
     if (typeof pageParam !== "string" || !/^[1-9]\d{0,5}$/.test(pageParam)) {
-      redirect(dashboardHref(param, 1));
+      redirect(dashboardHref(param, 1, query));
     }
     page = Number(pageParam);
   }
@@ -65,8 +67,20 @@ async function Dashboard({
         ? eq(articles.categoryId, filter.id)
         : undefined;
 
+  // 제목·요약(한국어/영어 원문)에서 키워드를 찾는다. LIKE 와일드카드는 이스케이프한다.
+  const pattern = `%${query.replace(/[\\%_]/g, "\\$&")}%`;
+  const searchFilter = query
+    ? or(
+        ilike(articles.titleKo, pattern),
+        ilike(articles.summaryKo, pattern),
+        ilike(articles.originalTitle, pattern),
+        ilike(articles.originalSummary, pattern),
+      )
+    : undefined;
+  const listFilter = and(eq(articles.userId, userId), categoryFilter, searchFilter);
+
   // 서로 의존하지 않으므로 동시에 조회한다.
-  const [categoryRows, countRows, rows] = await Promise.all([
+  const [categoryRows, countRows, [matched], rows] = await Promise.all([
     db
       .select()
       .from(categories)
@@ -77,6 +91,7 @@ async function Dashboard({
       .from(articles)
       .where(eq(articles.userId, userId))
       .groupBy(articles.categoryId),
+    db.select({ n: count() }).from(articles).where(listFilter),
     db
       .select({
         id: articles.id,
@@ -92,7 +107,7 @@ async function Dashboard({
       })
       .from(articles)
       .leftJoin(categories, eq(articles.categoryId, categories.id))
-      .where(and(eq(articles.userId, userId), categoryFilter))
+      .where(listFilter)
       .orderBy(
         sql`${articles.publishedAt} desc nulls last`,
         desc(articles.fetchedAt),
@@ -113,15 +128,10 @@ async function Dashboard({
   const selected = param;
 
   // 선택한 필터에 해당하는 기사 수 → 전체 페이지 수
-  const filteredTotal =
-    filter.kind === "none"
-      ? uncategorized
-      : filter.kind === "id"
-        ? (countById.get(filter.id) ?? 0)
-        : total;
+  const filteredTotal = matched.n;
   const totalPages = Math.max(1, Math.ceil(filteredTotal / PAGE_SIZE));
   // 범위를 넘은 페이지(기사가 줄어든 경우 등)는 마지막 페이지로 보낸다.
-  if (page > totalPages) redirect(dashboardHref(param, totalPages));
+  if (page > totalPages) redirect(dashboardHref(param, totalPages, query));
 
   // 0건인 '전체'·'미분류' 칩은 숨겨 빈 화면에서 칩이 어수선해지지 않게 한다.
   // (선택된 칩은 항상 보인다.)
@@ -144,13 +154,17 @@ async function Dashboard({
       <AppHeader />
       {/* 칩을 눌러 이동 중이면(data-link-pending) 목록을 흐리게 한다. */}
       <main className="group/main mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6">
-        <CategoryBar chips={chips} selected={selected} />
+        {/* 모바일: 검색창이 위, sm 이상: 카테고리 바 오른쪽 끝 */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <SearchForm query={query} category={selected} />
+          <CategoryBar chips={chips} selected={selected} query={query} />
+        </div>
 
         <div className="transition-opacity group-has-[[data-link-pending]]/main:opacity-50">
           {total === 0 ? (
             <EmptyState />
           ) : filteredTotal === 0 ? (
-            <EmptyCategory />
+            query ? <EmptySearch query={query} /> : <EmptyCategory />
           ) : (
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {rows.map((row) => (
@@ -162,7 +176,7 @@ async function Dashboard({
           )}
         </div>
 
-        <Pagination page={page} totalPages={totalPages} category={selected} />
+        <Pagination page={page} totalPages={totalPages} category={selected} query={query} />
       </main>
     </>
   );
