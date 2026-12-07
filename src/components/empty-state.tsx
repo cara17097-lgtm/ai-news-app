@@ -36,6 +36,26 @@ export function EmptyState() {
   );
 }
 
+/** 검색 결과가 없을 때 */
+export function EmptySearch({ query }: { query: string }) {
+  return (
+    <div className={box}>
+      <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+        &lsquo;{query}&rsquo; 검색 결과가 없어요
+      </h2>
+      <p className="mt-1 max-w-sm text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        다른 키워드로 검색하거나 검색을 초기화해 보세요.
+      </p>
+      <Link
+        href="/dashboard"
+        className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-zinc-200 px-4 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:min-h-9 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+      >
+        검색 초기화
+      </Link>
+    </div>
+  );
+}
+
 /** 선택한 카테고리에 기사가 없을 때 */
 export function EmptyCategory() {
   return (

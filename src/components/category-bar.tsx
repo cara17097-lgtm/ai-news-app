@@ -1,3 +1,4 @@
+import { dashboardHref } from "@/components/pagination";
 import { CategoryChipLink } from "@/components/category-chip-link";
 
 export type CategoryChip = {
@@ -10,20 +11,23 @@ export type CategoryChip = {
 export function CategoryBar({
   chips,
   selected,
+  query = "",
 }: {
   chips: CategoryChip[];
   selected: string | null;
+  /** 검색어. 카테고리를 바꿔도 유지한다. */
+  query?: string;
 }) {
   return (
     // 모바일: 한 줄 가로 스크롤(화면 가장자리까지), sm 이상: 줄바꿈
     <nav
       aria-label="카테고리"
-      className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
+      className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:order-1 sm:mx-0 sm:min-w-0 sm:flex-1 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
     >
       {chips.map((chip) => (
         <CategoryChipLink
           key={chip.value ?? "all"}
-          href={chip.value ? `/dashboard?category=${chip.value}` : "/dashboard"}
+          href={dashboardHref(chip.value, 1, query)}
           label={chip.label}
           count={chip.count}
           active={chip.value === selected}
