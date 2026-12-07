@@ -283,6 +283,18 @@
       "accessCount": 1,
       "lastAccessed": 1796629586410,
       "type": "file"
+    },
+    {
+      "path": ".claude/skills/convention-check/conventions.md",
+      "accessCount": 1,
+      "lastAccessed": 1796632325850,
+      "type": "file"
+    },
+    {
+      "path": ".claude/skills/convention-check/SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1796632760374,
+      "type": "file"
     }
   ],
   "userDirectives": []
