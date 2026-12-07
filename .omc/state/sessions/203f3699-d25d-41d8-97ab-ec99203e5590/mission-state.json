@@ -1,0 +1,69 @@
+{
+  "updatedAt": "2026-12-06T07:34:04.179Z",
+  "missions": [
+    {
+      "id": "session:203f3699-d25d-41d8-97ab-ec99203e5590:none",
+      "source": "session",
+      "name": "none",
+      "objective": "Session mission",
+      "createdAt": "2026-12-06T07:10:31.054Z",
+      "updatedAt": "2026-12-06T07:34:04.179Z",
+      "status": "done",
+      "workerCount": 1,
+      "taskCounts": {
+        "total": 1,
+        "pending": 0,
+        "blocked": 0,
+        "inProgress": 0,
+        "completed": 1,
+        "failed": 0
+      },
+      "agents": [
+        {
+          "name": "Explore:a943227",
+          "role": "Explore",
+          "ownership": "a94322737e4f16b94",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-12-06T07:34:04.179Z"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "session-start:a94322737e4f16b94:2026-12-06T07:10:31.054Z",
+          "at": "2026-12-06T07:10:31.054Z",
+          "kind": "update",
+          "agent": "Explore:a943227",
+          "detail": "started Explore:a943227",
+          "sourceKey": "session-start:a94322737e4f16b94"
+        },
+        {
+          "id": "session-stop:a94322737e4f16b94:2026-12-06T07:11:06.131Z",
+          "at": "2026-12-06T07:11:06.131Z",
+          "kind": "completion",
+          "agent": "Explore:a943227",
+          "detail": "completed",
+          "sourceKey": "session-stop:a94322737e4f16b94"
+        },
+        {
+          "id": "session-stop:a73834b32cac0cd88:2026-12-06T07:25:21.330Z",
+          "at": "2026-12-06T07:25:21.330Z",
+          "kind": "completion",
+          "agent": "Explore:a943227",
+          "detail": "completed",
+          "sourceKey": "session-stop:a73834b32cac0cd88"
+        },
+        {
+          "id": "session-stop:a50009b533831e98b:2026-12-06T07:34:04.179Z",
+          "at": "2026-12-06T07:34:04.179Z",
+          "kind": "completion",
+          "agent": "Explore:a943227",
+          "detail": "completed",
+          "sourceKey": "session-stop:a50009b533831e98b"
+        }
+      ]
+    }
+  ]
+}

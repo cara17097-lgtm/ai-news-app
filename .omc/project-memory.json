@@ -1,0 +1,289 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1796625267231,
+  "projectRoot": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "next",
+        "version": "16.5.0",
+        "category": "fullstack"
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "category": "frontend"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": null,
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "lint": "eslint",
+      "db:generate": "drizzle-kit generate",
+      "db:migrate": "drizzle-kit migrate",
+      "db:studio": "drizzle-kit studio"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": "ES modules",
+    "testPattern": null,
+    "fileOrganization": "type-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "public",
+      "src"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "drizzle": {
+      "path": "drizzle",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1796625267148,
+      "keyFiles": [
+        "0000_wonderful_rafael_vega.sql",
+        "0001_dapper_zzzax.sql",
+        "0002_tricky_anita_blake.sql"
+      ]
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 5,
+      "lastAccessed": 1796625267155,
+      "keyFiles": [
+        "file.svg",
+        "globe.svg",
+        "next.svg",
+        "vercel.svg",
+        "window.svg"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 1,
+      "lastAccessed": 1796625267156,
+      "keyFiles": [
+        "proxy.ts"
+      ]
+    },
+    "src\\app": {
+      "path": "src\\app",
+      "purpose": "Application code",
+      "fileCount": 4,
+      "lastAccessed": 1796625267157,
+      "keyFiles": [
+        "favicon.ico",
+        "globals.css",
+        "layout.tsx"
+      ]
+    },
+    "src\\components": {
+      "path": "src\\components",
+      "purpose": "UI components",
+      "fileCount": 11,
+      "lastAccessed": 1796625267158,
+      "keyFiles": [
+        "app-header.tsx",
+        "category-bar.tsx",
+        "category-chip-link.tsx"
+      ]
+    },
+    "src\\lib": {
+      "path": "src\\lib",
+      "purpose": "Library code",
+      "fileCount": 2,
+      "lastAccessed": 1796625267158,
+      "keyFiles": [
+        "categories.ts",
+        "notion.ts"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "PRD.md",
+      "accessCount": 3.7532594980029867,
+      "lastAccessed": 1796545370727,
+      "type": "directory"
+    },
+    {
+      "path": "src/db/schema.ts",
+      "accessCount": 4.6602356746261275,
+      "lastAccessed": 1796545396729,
+      "type": "file"
+    },
+    {
+      "path": "src/db/index.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796530518887,
+      "type": "file"
+    },
+    {
+      "path": "drizzle.config.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796530519314,
+      "type": "file"
+    },
+    {
+      "path": ".gitignore",
+      "accessCount": 1,
+      "lastAccessed": 1796530833531,
+      "type": "file"
+    },
+    {
+      "path": "ui.md",
+      "accessCount": 1,
+      "lastAccessed": 1796535262021,
+      "type": "file"
+    },
+    {
+      "path": "CLAUDE.md",
+      "accessCount": 2.9455965060479405,
+      "lastAccessed": 1796629674862,
+      "type": "file"
+    },
+    {
+      "path": ".env.example",
+      "accessCount": 1,
+      "lastAccessed": 1796539453466,
+      "type": "file"
+    },
+    {
+      "path": ".env.local",
+      "accessCount": 1.9999900601262908,
+      "lastAccessed": 1796539461427,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/import-button.tsx",
+      "accessCount": 2.934295870311591,
+      "lastAccessed": 1796545396335,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/actions.ts",
+      "accessCount": 3.933710835495832,
+      "lastAccessed": 1796545412094,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/rss/collect.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796541238945,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/ai/config.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796541252380,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/ai/client.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796541252843,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/categories.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796541253305,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/ai/process.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796541269595,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/ai/run.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796541270088,
+      "type": "file"
+    },
+    {
+      "path": "",
+      "accessCount": 1.9999888808257968,
+      "lastAccessed": 1796545366211,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/news-card.tsx",
+      "accessCount": 2.999543996819145,
+      "lastAccessed": 1796545426102,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/page.tsx",
+      "accessCount": 1.5062423570907626,
+      "lastAccessed": 1796630224666,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/notion.ts",
+      "accessCount": 1.9999365517692778,
+      "lastAccessed": 1796545411557,
+      "type": "file"
+    },
+    {
+      "path": "src/components/notion-save-button.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796545425079,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 1.9999150609877563,
+      "lastAccessed": 1796625892743,
+      "type": "file"
+    },
+    {
+      "path": ".claude/commands/news-workflow.md",
+      "accessCount": 1,
+      "lastAccessed": 1796629586410,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

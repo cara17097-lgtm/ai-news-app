@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "jobId": "49af0e7e-40e6-4ea3-bd62-fa312b97e826",
+  "sessionId": "34152d53-387f-42d6-9253-2cd5248db025",
+  "scopeKey": "d5085492211b9e197eccde197ab3796006d431ac221f35e410fe0f7bb2ffaca4",
+  "revision": 76,
+  "createdAt": "2026-12-06T06:40:55.945Z",
+  "updatedAt": "2026-12-06T06:41:32.128Z",
+  "producerGraceExpiresAt": "2026-12-06T06:41:25.945Z",
+  "bestEffortDeadlineAt": "2026-12-06T06:42:18.945Z",
+  "producers": {
+    "core": {
+      "state": "sealed",
+      "intentKey": "aad4f729bd93c3f3ad14392b7894bfaea633da120c11ec1b099bd9bb0bd71c27",
+      "payloadDigest": "aad4f729bd93c3f3ad14392b7894bfaea633da120c11ec1b099bd9bb0bd71c27",
+      "sealedAt": "2026-12-06T06:41:27.880Z",
+      "sealedBy": "recovery"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-12-06T06:40:55.974Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "c3ed9cbdf6204d59fbb5b1a697f1365b17380f9efb64d698665320f34fd17c7b",
+      "payload": {
+        "transcriptPath": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+        "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+        "reason": "clear",
+        "input": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "transcript_path": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+          "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+          "scratchpad_dir": "C:\\Users\\cara1\\AppData\\Local\\Temp\\claude\\s\\115338633990\\scratchpad",
+          "prompt_id": "77ce68df-370a-4efa-98c1-17ad051ad477",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "ended_at": "2026-12-06T06:41:26.977Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-06T06:41:26.447Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "b450087f-77f3-4244-9273-97d87f94af60",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-06T06:41:35.955Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-06T06:41:27.869Z"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "4d8e1b5754f9a6da8abaac4e17263fc097d02cd5667a339aafda1bb866f834d3",
+      "payload": {
+        "transcriptPath": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+        "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+        "reason": "clear",
+        "input": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "transcript_path": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+          "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+          "scratchpad_dir": "C:\\Users\\cara1\\AppData\\Local\\Temp\\claude\\s\\115338633990\\scratchpad",
+          "prompt_id": "77ce68df-370a-4efa-98c1-17ad051ad477",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-12-06T06:40:55.974Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "93e43fea8b961118e3a3f892c335d77535525cec4df3c53bb112880016d5b2c6",
+      "payload": {
+        "transcriptPath": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+        "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+        "reason": "clear",
+        "input": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "transcript_path": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+          "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+          "scratchpad_dir": "C:\\Users\\cara1\\AppData\\Local\\Temp\\claude\\s\\115338633990\\scratchpad",
+          "prompt_id": "77ce68df-370a-4efa-98c1-17ad051ad477",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "ended_at": "2026-12-06T06:41:26.977Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-06T06:41:27.912Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "83c2ae4d-2fec-4e40-870c-dcc2fd6deba7",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-06T06:41:35.955Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-06T06:41:28.555Z"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "b9e0d6bf50501514f8085c184d9c26e562c227f372aa7830a7ae91c96bf878f2",
+      "payload": {
+        "transcriptPath": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+        "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+        "reason": "clear",
+        "input": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "transcript_path": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+          "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+          "scratchpad_dir": "C:\\Users\\cara1\\AppData\\Local\\Temp\\claude\\s\\115338633990\\scratchpad",
+          "prompt_id": "77ce68df-370a-4efa-98c1-17ad051ad477",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "ended_at": "2026-12-06T06:41:26.977Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-06T06:41:28.580Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "674b4571-e306-4ed1-bf32-5e8855875fa8",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-06T06:41:35.955Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-06T06:41:29.198Z"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "d1cd5837d0e016cc651b00d4e38080712c521194b76d8ccf8414b05167d0ea69",
+      "payload": {
+        "transcriptPath": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+        "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+        "reason": "clear",
+        "input": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "transcript_path": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+          "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+          "scratchpad_dir": "C:\\Users\\cara1\\AppData\\Local\\Temp\\claude\\s\\115338633990\\scratchpad",
+          "prompt_id": "77ce68df-370a-4efa-98c1-17ad051ad477",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-06T06:41:29.219Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "090aba84-faf2-42b3-bac4-9fb4e203fe17",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-06T06:41:35.955Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-06T06:41:29.819Z"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "7634650763a6cbb2c5c782dbad6bcd2f7f0c933cc027262d964bea3fbb53a96c",
+      "payload": {
+        "transcriptPath": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+        "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+        "reason": "clear",
+        "input": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "transcript_path": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+          "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+          "scratchpad_dir": "C:\\Users\\cara1\\AppData\\Local\\Temp\\claude\\s\\115338633990\\scratchpad",
+          "prompt_id": "77ce68df-370a-4efa-98c1-17ad051ad477",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "ended_at": "2026-12-06T06:41:26.977Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-06T06:41:29.840Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "29957ff7-e133-4281-a696-b7cf728ad1ff",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-06T06:41:35.955Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-06T06:41:30.394Z"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "7ee30a889543e7f020f4608707675f29e7e46ca4bcb959eda5c2afce756d753b",
+      "payload": {
+        "transcriptPath": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+        "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+        "reason": "clear",
+        "input": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "transcript_path": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+          "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+          "scratchpad_dir": "C:\\Users\\cara1\\AppData\\Local\\Temp\\claude\\s\\115338633990\\scratchpad",
+          "prompt_id": "77ce68df-370a-4efa-98c1-17ad051ad477",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "ended_at": "2026-12-06T06:41:26.977Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-06T06:41:30.417Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "e275b408-f813-4ae3-a4fd-df27ac3357d0",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-06T06:41:35.955Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-06T06:41:30.952Z"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "e38488ec108bd97c12e2edd11e4ef829e5166c323603df4080dad9edeeeb10f9",
+      "payload": {
+        "transcriptPath": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+        "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+        "reason": "clear",
+        "input": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "transcript_path": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+          "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+          "scratchpad_dir": "C:\\Users\\cara1\\AppData\\Local\\Temp\\claude\\s\\115338633990\\scratchpad",
+          "prompt_id": "77ce68df-370a-4efa-98c1-17ad051ad477",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "ended_at": "2026-12-06T06:41:26.977Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-06T06:41:30.974Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "4def5c39-2137-432e-a304-c72e1276d4a9",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-06T06:41:35.955Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-06T06:41:31.522Z"
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "43e149a723894f621b407c28f47b5d9f867d5aca2dfd22dc288bb79e6e5b9f1d",
+      "payload": {
+        "transcriptPath": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+        "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+        "reason": "clear",
+        "input": {
+          "session_id": "34152d53-387f-42d6-9253-2cd5248db025",
+          "transcript_path": "C:\\Users\\cara1\\.claude\\projects\\C--Users-cara1-OneDrive-Desktop-ai-news-collector\\34152d53-387f-42d6-9253-2cd5248db025.jsonl",
+          "cwd": "C:\\Users\\cara1\\OneDrive\\Desktop\\ai-news-collector",
+          "scratchpad_dir": "C:\\Users\\cara1\\AppData\\Local\\Temp\\claude\\s\\115338633990\\scratchpad",
+          "prompt_id": "77ce68df-370a-4efa-98c1-17ad051ad477",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-06T06:41:31.542Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "d14db15d-9960-42ba-8f48-b8a88121b40c",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-06T06:41:35.955Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-06T06:41:32.093Z"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-12-06T06:41:32.111Z",
+    "ownerNonce": "1fda854d-28d5-4efc-a1e1-6296a52eba83"
+  },
+  "completion": {
+    "completedAt": "2026-12-06T06:41:32.111Z",
+    "terminalDigest": "89bbeee66a07290e2e2c1f239f6c4eb562640919394f2c4572071f93592c3c19",
+    "terminalRevision": 75
+  }
+}
