@@ -89,6 +89,11 @@ src/
 drizzle/            # 마이그레이션 SQL
 ```
 
+## 사용한 플러그인
+
+- **Frontend Design**: UI 디자인 품질 향상
+- **commit-commands**: 깃 워크플로 자동화
+
 ## 문서
 
 - [PRD.md](PRD.md): 요구사항과 구현 단계
