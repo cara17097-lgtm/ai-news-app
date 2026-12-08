@@ -2,13 +2,13 @@ const pulse = "animate-pulse rounded bg-zinc-200 dark:bg-zinc-800";
 
 function CardSkeleton() {
   return (
-    <div className="flex h-full flex-col rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="flex h-full flex-col rounded-xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
       <div className="flex items-center justify-between gap-3">
         <div className={`${pulse} h-5 w-20 rounded-full`} />
-        <div className={`${pulse} h-4 w-28`} />
+        <div className={`${pulse} h-4 w-14`} />
       </div>
-      <div className={`${pulse} mt-3 h-5 w-full`} />
-      <div className={`${pulse} mt-2 h-5 w-2/3`} />
+      <div className={`${pulse} mt-4 h-6 w-full`} />
+      <div className={`${pulse} mt-2 h-6 w-2/3`} />
       <div className="mt-3 space-y-2">
         <div className={`${pulse} h-4 w-full`} />
         <div className={`${pulse} h-4 w-full`} />
