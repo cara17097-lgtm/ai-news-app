@@ -6,7 +6,7 @@
 
 - **깔끔함:** 장식을 줄이고 여백과 얇은 테두리로 영역을 구분한다. 그림자는 최소한만 쓴다.
 - **읽기 편함:** 본문은 충분한 행간과 대비를 확보하고, 한 카드의 정보 위계(제목 > 요약 > 메타)를 분명히 한다.
-- **한 가지 강조색:** 강조색은 indigo 하나만 쓴다. 나머지는 중립색(zinc)이다.
+- **강조색:** 버튼·선택 상태 같은 UI 강조는 indigo 하나다. 뉴스 카드만 카테고리별 색(아래 3.3절)을 쓰고, 나머지는 중립색(zinc)이다.
 - **Tailwind 유틸리티 우선:** 임의 값(`w-[137px]` 등)과 별도 CSS를 피하고, 반복되는 값만 `globals.css`의 `@theme`에 토큰으로 둔다.
 - **다크 모드:** 기존 `prefers-color-scheme` 방식을 따른다. 모든 색은 라이트/다크 쌍으로 정의한다 (`dark:` 접두어).
 
@@ -21,7 +21,7 @@
 | 테두리 | `border-zinc-200` | `dark:border-zinc-800` |
 | 본문 텍스트 | `text-zinc-900` | `dark:text-zinc-100` |
 | 보조 텍스트(요약) | `text-zinc-600` | `dark:text-zinc-400` |
-| 메타 텍스트(출처·날짜) | `text-zinc-500` | `dark:text-zinc-500` |
+| 메타 텍스트(출처·날짜) | `text-zinc-500` | `dark:text-zinc-400` |
 | 강조(선택, 주요 버튼) | `bg-indigo-600 text-white` | `dark:bg-indigo-500` |
 | 강조 hover | `hover:bg-indigo-700` | `dark:hover:bg-indigo-400` |
 | 오류 | `text-red-600` | `dark:text-red-400` |
@@ -36,7 +36,7 @@
 | 요소 | 클래스 |
 |---|---|
 | 앱 이름(헤더) | `text-lg font-semibold tracking-tight` |
-| 카드 제목 | `text-base font-semibold leading-snug` |
+| 카드 제목 | `text-lg font-semibold leading-snug tracking-tight` |
 | 카드 요약 | `text-sm leading-relaxed` |
 | 메타(출처·발행일) | `text-xs` |
 | 카테고리 칩 | `text-sm font-medium` |
@@ -44,9 +44,9 @@
 ### 간격·모양
 
 - 페이지 컨테이너: `mx-auto w-full max-w-6xl px-4 sm:px-6`
-- 섹션 간격: `space-y-6`, 카드 내부 패딩 `p-5`
+- 섹션 간격: `space-y-6`, 카드 내부 패딩 `p-5 sm:p-6`
 - 모서리: 카드 `rounded-xl`, 버튼 `rounded-lg`, 칩·뱃지 `rounded-full`
-- 테두리: 모두 `border` 1px. 카드 hover 시 `hover:border-zinc-300 dark:hover:border-zinc-700`.
+- 테두리: 모두 `border` 1px. 카드 hover 시 `hover:border-indigo-300 dark:hover:border-indigo-500/50`(3.3절).
 
 ## 3. 화면 구성 (대시보드)
 
@@ -99,26 +99,29 @@
 
 ### 3.3 뉴스 카드
 
-카드는 한 기사를 나타낸다. 표시 항목은 PRD 6.3 기준이다.
+카드는 한 기사를 나타낸다. 표시 항목은 PRD 6.3 기준이다. 위계는 제목 > 요약 > 메타(출처·시간)다.
 
 ```
 ┌───────────────────────────────────┐
-│ [카테고리 뱃지]        TechCrunch · 2일 전 │
-│ 한국어 제목 (최대 2줄)              │
+│ [카테고리 뱃지]              2일 전 │
+│ 한국어 제목 (최대 2줄, 큰 글씨)      │
 │ 한국어 요약 (최대 3줄)              │
 │ ─────────────────────────────── │
+│ TechCrunch                [✓ 저장됨] │
 │ 원문 보기 ↗              [뉴스 저장] │
 └───────────────────────────────────┘
 ```
 
-- 컨테이너: `flex h-full flex-col rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700`
-- 상단 줄: 카테고리 뱃지(좌), 출처·발행일(우, `text-xs text-zinc-500`). 좁은 화면에서는 `flex-wrap`으로 출처·발행일이 아래 줄로 내려간다. 발행일은 상대 시간(예: "2일 전")이며 `title`/`<time dateTime>`에 정확한 날짜를 둔다.
-- 카테고리 뱃지: `rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300`. 미분류는 `bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400`.
-- 제목: `mt-3 line-clamp-2 wrap-break-word text-base font-semibold leading-snug text-zinc-900 dark:text-zinc-100`
-- 요약: `mt-2 line-clamp-3 wrap-break-word text-sm leading-relaxed text-zinc-600 dark:text-zinc-400`
-- 하단 줄: 카드 맨 아래에 붙도록 `mt-auto pt-4`, 위에 `border-t` 구분선. 내용은 `flex items-center justify-between`.
+- 컨테이너(`group`): `group relative overflow-hidden flex h-full flex-col rounded-xl border border-zinc-200 bg-white p-5 sm:p-6 transition duration-200 ease-out dark:border-zinc-800 dark:bg-zinc-900`
+- **hover:** 테두리가 카테고리 색으로(예: `hover:border-indigo-300 dark:hover:border-indigo-500/50`), 약한 그림자(`hover:shadow-lg hover:shadow-zinc-900/5`), 살짝 떠오름(`motion-safe:hover:-translate-y-0.5`). 제목도 카테고리 색으로, `↗`는 오른쪽 위로 2px 이동. 움직임은 `motion-safe`로만 적용해 모션 줄이기 설정을 존중한다.
+- 상단 줄: 카테고리 뱃지(좌), 상대 시간(우, `text-xs text-zinc-500 dark:text-zinc-400`). `<time dateTime>`과 `title`에 정확한 날짜를 둔다.
+- **카테고리 색:** `src/lib/category-colors.ts`의 `categoryTone()`이 카드 상단 4px 띠, 뱃지, hover 테두리, hover 제목 색을 한 세트로 정한다. 기본 카테고리는 고정 — 모델/제품 indigo, 투자/기업 emerald, 규제/정책 amber, 연구 violet, 기타 sky. 사용자가 만든 카테고리는 이름 해시로 rose·teal·sky·violet·emerald·amber 중 고르고, 미분류는 zinc다.
+- 카테고리 뱃지: `rounded-full px-2.5 py-0.5 text-xs font-medium` + 색 세트(예: `bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300`).
+- 제목: `mt-4 line-clamp-2 wrap-break-word text-lg font-semibold leading-snug tracking-tight text-zinc-900 dark:text-zinc-50`
+- 요약: `mt-2.5 line-clamp-3 wrap-break-word text-sm leading-relaxed text-zinc-600 dark:text-zinc-400`
+- 하단 줄: `mt-auto pt-3 sm:pt-4`, 위에 `border-t border-zinc-100 dark:border-zinc-800`. 왼쪽에 출처(`text-xs font-medium text-zinc-700 dark:text-zinc-300`)와 그 아래 원문 보기 링크, 오른쪽에 저장 버튼.
   - 원문 보기: 텍스트 링크(모바일 `min-h-10`). `text-sm font-medium text-zinc-600 hover:text-indigo-600`, `target="_blank" rel="noopener noreferrer"`
-  - 뉴스 저장: 보조 버튼(아래 4절, 모바일 `h-10`). 저장 완료 후에는 "저장됨"으로 바뀌고 비활성화된다.
+  - 뉴스 저장: 보조 버튼(아래 4절, 모바일 `h-10`). 저장 완료 후에는 `✓ 저장됨`(indigo 톤, 비활성)으로 바뀐다.
 
 ### 3.4 카드 그리드
 

@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { saveToNotion } from "@/app/dashboard/actions";
 
 const base =
-  "inline-flex h-10 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium text-zinc-700 disabled:opacity-50 sm:h-8 dark:border-zinc-700 dark:text-zinc-300";
+  "inline-flex h-10 shrink-0 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium text-zinc-700 transition-colors disabled:opacity-50 sm:h-8 dark:border-zinc-700 dark:text-zinc-300";
 
 export function NotionSaveButton({
   articleId,
@@ -18,7 +18,12 @@ export function NotionSaveButton({
 
   if (saved) {
     return (
-      <button type="button" disabled className={base}>
+      <button
+        type="button"
+        disabled
+        className={`${base} gap-1 !border-indigo-200 bg-indigo-50 !text-indigo-700 disabled:opacity-100 dark:!border-indigo-500/30 dark:bg-indigo-950 dark:!text-indigo-300`}
+      >
+        <span aria-hidden>✓</span>
         저장됨
       </button>
     );
