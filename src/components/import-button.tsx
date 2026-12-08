@@ -75,6 +75,7 @@ export function ImportButton({ compactOnMobile = false }: { compactOnMobile?: bo
         type="button"
         onClick={handleClick}
         disabled={pending}
+        data-importing={pending || undefined}
         className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-indigo-600 px-3 text-sm font-medium text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-50 sm:h-9 sm:px-4 dark:bg-indigo-500 dark:hover:bg-indigo-400"
       >
         {pending && (

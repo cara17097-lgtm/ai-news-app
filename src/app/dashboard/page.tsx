@@ -160,7 +160,8 @@ async function Dashboard({
           <CategoryBar chips={chips} selected={selected} query={query} />
         </div>
 
-        <div className="transition-opacity group-has-[[data-link-pending]]/main:opacity-50">
+        {/* 가져오는 중(data-importing, 헤더 버튼)이면 카드 목록이 깜빡이며 진행 중임을 알린다. */}
+        <div className="transition-opacity group-has-[[data-link-pending]]/main:opacity-50 group-has-[[data-importing]]/page:animate-pulse group-has-[[data-importing]]/page:opacity-60">
           {total === 0 ? (
             <EmptyState />
           ) : filteredTotal === 0 ? (
@@ -184,7 +185,7 @@ async function Dashboard({
 
 export default function DashboardPage(props: PageProps<"/dashboard">) {
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="group/page flex flex-1 flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       <Suspense fallback={<DashboardSkeleton />}>
         <Dashboard searchParams={props.searchParams} />
       </Suspense>
