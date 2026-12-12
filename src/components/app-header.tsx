@@ -1,4 +1,5 @@
 import { UserButton } from "@clerk/nextjs";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { ImportButton } from "@/components/import-button";
 
 export function AppHeader() {
@@ -10,6 +11,7 @@ export function AppHeader() {
         </h1>
         <div className="flex shrink-0 items-center gap-3">
           <ImportButton compactOnMobile />
+          <ThemeToggle />
           <UserButton />
         </div>
       </div>

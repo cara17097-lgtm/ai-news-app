@@ -189,6 +189,9 @@ export default function DashboardPage(props: PageProps<"/dashboard">) {
       <Suspense fallback={<DashboardSkeleton />}>
         <Dashboard searchParams={props.searchParams} />
       </Suspense>
+      <footer className="border-t border-zinc-200 py-6 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+        AI 뉴스 수집기 · TechCrunch AI, The Verge AI
+      </footer>
     </div>
   );
 }
